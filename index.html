@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Sürpriz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" src="bg-music.mp3" loop></audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <h1>🎉 İyi ki Doğdun!</h1>
+  <p>Boşluk tuşunu kullanarak zıpla sakın engele takılma! 100 skora ulaşırsan sürprizi kazanırsın 🎁</p>
+  <button id="startBtn">Oyuna Başla</button>
+</div>
+
+<!-- OYUN -->
+<div id="gameContainer">
+<div id="game">
+  <!-- Parallax katmanları -->
+  <div id="layer-back" class="parallax-layer"></div>
+  <div id="layer-middle" class="parallax-layer"></div>
+  <div id="layer-front" class="parallax-layer"></div>
+
+  <!-- Karakter ve Engel -->
+  <div id="character"></div>
+  <div id="obstacle"></div>
+</div>
+  <p>Skor: <span id="score">0</span></p>
+</div>
+
+<!-- FİNAL -->
+<div id="final">
+  <div class="card">
+    <h2>🎉 Başardın!</h2>
+    <p>Sana özel bir sürpriz var 💝</p>
+    <button id="openVideo">Sürprizi Aç</button>
+  </div>
+</div>
+
+<!-- VİDEO -->
+<div id="videoContainer" style="display:none; width:100%; height:500px; text-align:center;">
+  <!-- YouTube iframe buraya JS ile eklenecek -->
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

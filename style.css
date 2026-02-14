@@ -1,0 +1,275 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+}
+
+/* GENEL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  text-align: center;
+  background:
+    radial-gradient(circle at top left, #ffd6e8, transparent 45%),
+    radial-gradient(circle at bottom right, #dbeafe, transparent 45%),
+    linear-gradient(135deg, #fdfbfb, #eef2f7);
+  min-height: 100vh;
+  color: #222;
+}
+
+/* ================= INTRO ================= */
+
+#intro {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 1.2s ease;
+}
+
+#intro h1 {
+  font-size: 58px;
+  margin-bottom: 10px;
+}
+
+#intro p {
+  font-size: 20px;
+  max-width: 520px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+#startBtn {
+  margin-top: 35px;
+  font-size: 22px;
+  padding: 18px 56px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #ff6fae, #ff9acb);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#startBtn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.3);
+}
+
+/* ================= OYUN ================= */
+
+#game {
+  width: 1400px;
+  height: 500px;
+  margin: auto;
+  background: #ffffff;
+  border-radius: 32px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 40px 80px rgba(0,0,0,0.25),
+    inset 0 0 0 1px rgba(255,255,255,0.6);
+}
+
+/* ALT ZEMİN */
+#game::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.04));
+}
+
+/* KARAKTER */
+#character {
+  width: 220px;
+  height: 220px;
+  background: url("karakter.jpg") center / contain no-repeat;
+  position: absolute;
+  bottom: 0;
+  left: 140px;
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,0.25));
+}
+
+/* ENGEL */
+#obstacle {
+  width: 150px;
+  height: 150px;
+  background: url("engel.jpg") center / contain no-repeat;
+  position: absolute;
+  bottom: 0;
+  left: 1100px;
+  animation: move 2s linear infinite;
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.25));
+}
+
+@keyframes move {
+  from { left: 1100px; }
+  to { left: -160px; }
+}
+
+/* ZIPLAMA */
+.jump {
+  animation: jump 0.7s cubic-bezier(.4,0,.2,1);
+}
+
+@keyframes jump {
+  0% { bottom: 0; }
+  50% { bottom: 230px; }
+  100% { bottom: 0; }
+}
+
+/* SKOR */
+#gameContainer p {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* ================= FİNAL ================= */
+
+/* Konfeti Parçacıkları */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: red; /* JS ile rastgele renk atanacak */
+  top: 0;
+  left: 50%;
+  opacity: 0.8;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(400px) rotate(360deg); opacity: 0; }
+}
+#final {
+  display: none;              /* BAŞLANGIÇTA KAPALI */
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.15), transparent 40%),
+    rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
+  justify-content: center;
+  align-items: center;
+}
+.card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(18px);
+  padding: 60px 70px;
+  border-radius: 36px;
+  box-shadow: 0 50px 100px rgba(0,0,0,0.35);
+  max-width: 520px;
+  animation: scaleUp 0.7s ease;
+}
+
+.card h2 {
+  font-size: 46px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 20px;
+  opacity: 0.85;
+}
+
+#openVideo {
+  margin-top: 35px;
+  font-size: 22px;
+  padding: 18px 54px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  background: linear-gradient(135deg, #ff6fae, #ffb3d9);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+  transition: transform 0.25s ease;
+}
+
+#openVideo:hover {
+  transform: scale(1.1);
+}
+
+/* ================= VIDEO ================= */
+
+#video {
+  display: none;
+  width: 1100px;
+  margin: 60px auto;
+  border-radius: 32px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+}
+#videoContainer {
+  display: none;
+  width: 90%;           /* kenarlardan boşluk */
+  max-width: 800px;     /* en fazla genişlik */
+  height: 450px;        /* 16:9 oranı için uygun yükseklik */
+  margin: 40px auto;    /* ortalamak için */
+  border-radius: 15px;  /* hafif yuvarlatılmış köşeler */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3); /* hafif gölge, premium hissi */
+}
+
+#videoContainer iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* ================= ANİMASYON ================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+#openVideo {
+  position: relative;
+  padding: 16px 42px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4ecd, #7c4dff);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(124,77,255,0.5);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+#openVideo:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 25px rgba(124,77,255,0.8),
+    0 0 50px rgba(255,78,205,0.6);
+}
+
+#openVideo:active {
+  transform: scale(0.98);
+}
+#openVideo .ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms ease-out;
+  background: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
